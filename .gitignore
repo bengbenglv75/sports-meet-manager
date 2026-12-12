@@ -1,0 +1,7 @@
+# 云服务接入配置（含敏感 publishableKey，切勿提交）
+cloud-config.js
+
+# 本机临时/系统文件
+.DS_Store
+Thumbs.db
+*.log
