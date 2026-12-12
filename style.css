@@ -1,0 +1,651 @@
+/* ============================================================
+ * style.css — 运动会管理系统 · 现代化设计系统（零依赖）
+ * 保留全部 ui.js 既有类名，仅提质视觉与交互质感。
+ * ============================================================ */
+
+:root{
+  /* 色彩 */
+  --bg:#f4f6fb; --panel:#ffffff; --panel-2:#fbfcfe;
+  --ink:#1b2433; --ink-2:#3b4658; --muted:#7a8699; --muted-2:#9aa6b8;
+  --line:#e9edf4; --line-2:#f1f4f9;
+  --brand:#3b6ef5; --brand-d:#2a55d6; --brand-soft:#eaf0ff; --brand-ink:#1f49b5;
+  /* §6.72：用户截图里蓝色胶囊「高三女子」的文字色（像素采样 #2A48AE），用于径赛整行文字 */
+  --track-ink:#2a48ae;
+  /* §6.73：团体项目整行文字的橙色，与田赛绿 / 径赛蓝并列第三类；白底可读的深橙 */
+  --team-ink:#c2570a;
+  --ok:#15a34a; --ok-soft:#e7f6ee; --ok-ink:#0f7a37;
+  --warn:#e0820a; --warn-soft:#fdf3e2; --warn-ink:#9a5a00;
+  --bad:#e0413b; --bad-soft:#fdecea; --bad-ink:#b3271f;
+  --gold:#d9a200; --silver:#8a93a3; --bronze:#b06a2c;
+  /* 形状 / 阴影 */
+  --r-lg:16px; --r:12px; --r-sm:9px; --r-pill:999px;
+  --sh-sm:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.05);
+  --sh:0 6px 20px rgba(16,24,40,.07), 0 2px 6px rgba(16,24,40,.04);
+  --sh-lg:0 20px 50px rgba(16,24,40,.18);
+  /* 侧栏 */
+  --side:#111a2e; --side-2:#0b1220; --side-line:#22304d;
+  --side-ink:#c4cfe2; --side-mut:#7e8db0;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); background:var(--bg);
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--brand-soft); color:var(--brand-ink)}
+*{scrollbar-width:thin; scrollbar-color:#cdd5e3 transparent}
+*::-webkit-scrollbar{width:10px; height:10px}
+*::-webkit-scrollbar-thumb{background:#cdd5e3; border-radius:999px; border:3px solid transparent; background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:#b3bdce; background-clip:content-box}
+
+/* ===================== 布局 ===================== */
+#app{display:flex; min-height:100vh}
+
+/* ===================== 侧栏 ===================== */
+#sidebar{
+  width:224px; flex:0 0 224px; background:linear-gradient(180deg,var(--side) 0%, var(--side-2) 100%);
+  color:var(--side-ink); display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+  box-shadow:2px 0 16px rgba(11,18,32,.18); z-index:20;
+}
+.brand{display:flex; gap:11px; align-items:center; padding:20px 18px 16px; border-bottom:1px solid var(--side-line)}
+.brand-logo{
+  width:40px; height:40px; border-radius:11px; flex:0 0 40px;
+  background:linear-gradient(135deg,#5b8bff,#3b6ef5); display:flex; align-items:center; justify-content:center;
+  font-size:21px; color:#fff; font-weight:700; box-shadow:0 6px 16px rgba(59,110,245,.45);
+}
+.brand-text{font-size:13px; line-height:1.25; color:var(--side-mut)}
+.brand-text b{color:#fff; font-size:15px; letter-spacing:.5px}
+#nav{padding:12px 12px; display:flex; flex-direction:column; gap:4px; overflow:auto; flex:1}
+#nav button{
+  background:none; border:0; color:var(--side-ink); text-align:left; padding:11px 12px; border-radius:10px;
+  cursor:pointer; font-size:14px; display:flex; align-items:center; gap:11px; position:relative; transition:background .15s, color .15s;
+}
+#nav button:hover{background:var(--nav-hover,#1a2740); color:#fff}
+#nav button.active{background:linear-gradient(90deg, rgba(59,110,245,.28), rgba(59,110,245,.06)); color:#fff; font-weight:600}
+#nav button.active::before{content:""; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:3px; background:var(--brand)}
+.nav-num{
+  width:24px; height:24px; border-radius:7px; background:#21304f; display:flex; align-items:center; justify-content:center;
+  font-size:12px; color:#9fb0cf; flex:0 0 24px; transition:background .15s, color .15s;
+}
+#nav button.active .nav-num{background:rgba(255,255,255,.22); color:#fff}
+#nav button:hover .nav-num{background:#27385a}
+.sidebar-foot{padding:13px 18px; border-top:1px solid var(--side-line); font-size:11px; color:var(--side-mut)}
+
+/* ===================== 主区 ===================== */
+#main{flex:1; display:flex; flex-direction:column; min-width:0; background:var(--bg)}
+#topbar{
+  height:60px; background:rgba(255,255,255,.92); backdrop-filter:saturate(1.2) blur(6px);
+  border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;
+  padding:0 24px; position:sticky; top:0; z-index:15; box-shadow:var(--sh-sm);
+}
+.topbar-left{display:flex; align-items:baseline; gap:10px; min-width:0}
+#meetTitle{font-size:16px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#meetMeta{color:var(--muted); font-size:12px; white-space:nowrap}
+.topbar-right{display:flex; gap:9px; flex:0 0 auto}
+#page{padding:24px 28px 48px; overflow:auto; flex:1; animation:pageIn .25s ease}
+@keyframes pageIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+h2.page-title{margin:0 0 4px; font-size:21px; letter-spacing:.2px}
+.page-sub{color:var(--muted); margin:0 0 20px; font-size:13px}
+
+/* ===================== 卡片 ===================== */
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:20px; margin-bottom:18px; box-shadow:var(--sh-sm); transition:box-shadow .18s, border-color .18s;
+}
+.card:hover{box-shadow:var(--sh)}
+.card h3{
+  margin:0 0 14px; font-size:15px; display:flex; align-items:center; gap:9px; font-weight:700; color:var(--ink);
+  border-left:3px solid var(--brand); padding-left:11px;
+}
+.card h3::before{content:none}
+/* 当前大组提示条：明确整页（含导出）已按哪个大组筛选 */
+.board-scope{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:#eef4ff; border:1px solid #c9dbff; border-left:4px solid var(--brand);
+  border-radius:8px; padding:9px 14px; margin:0 0 14px; font-size:13.5px; color:var(--brand-ink);
+}
+.board-scope b{font-size:15px}
+/* 团体总分表下方「各项目名次人数」矩阵：独立成表，横向可滚动，不撑主表 */
+.ev-matrix-h{font-size:12.5px; font-weight:700; color:var(--ink-2); margin:16px 0 8px; padding-left:9px; border-left:3px solid var(--line-2)}
+.ev-matrix-wrap{overflow-x:auto; max-width:100%; border:1px solid var(--line); border-radius:8px}
+table.ev-matrix{border-collapse:collapse; width:auto; min-width:100%; font-size:12.5px}
+table.ev-matrix th, table.ev-matrix td{border:1px solid var(--line-2); padding:6px 9px; text-align:center; white-space:nowrap}
+table.ev-matrix thead th{background:#f5f7fb; font-weight:700; color:var(--ink-2); white-space:normal; word-break:break-all; min-width:52px; max-width:96px}
+table.ev-matrix th.ev-m-team, table.ev-matrix td.ev-m-team{text-align:left; min-width:96px; position:sticky; left:0; background:var(--panel); z-index:1}
+table.ev-matrix td.ev-m-zero{color:#c4cad6}
+table.ev-matrix th.ev-m-total, table.ev-matrix td.ev-m-total{background:#f9fbff; font-weight:700}
+@media print{
+  .ev-matrix-wrap{overflow:visible; border:none}
+  table.ev-matrix{font-size:9px}
+  table.ev-matrix th, table.ev-matrix td{padding:2px 3px}
+  table.ev-matrix th.ev-m-team, table.ev-matrix td.ev-m-team{position:static}
+}
+
+/* ===================== 实时积分榜 · 团体总分按大组切换按钮 ===================== */
+.board-tabs{display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 16px}
+.board-tab{
+  font-size:14px; padding:8px 18px; border:1px solid var(--line-2); background:#fff;
+  border-radius:999px; cursor:pointer; color:var(--ink-2); font-weight:600; transition:.15s;
+  white-space:nowrap;
+}
+.board-tab:hover{background:#f3f7ff; border-color:#bcd0f5}
+.board-tab.active{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 2px 8px rgba(26,79,160,.25)}
+
+/* ===================== 初始设置 · 版块分割 =====================
+ * 只作用于「初始设置」页（.meet-setup），其它页面的 .card 不受影响。
+ * 一级版块：编号徽标 + 通栏标题条 + 左侧色脊 + 更强边框/阴影；
+ * 二级分区：浅底 + 左边线 + 小标题分隔线；底部为独立操作条。 */
+.meet-setup .setup-card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid #d8e1f0;
+  border-left:4px solid var(--brand);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:26px;
+  box-shadow:0 2px 4px rgba(16,24,40,.05), 0 10px 26px rgba(16,24,40,.06);
+  transition:box-shadow .18s, border-color .18s;
+}
+.meet-setup .setup-card:hover{
+  border-color:#c6d3eb; border-left-color:var(--brand-d);
+  box-shadow:0 4px 8px rgba(16,24,40,.06), 0 14px 32px rgba(16,24,40,.09);
+}
+.meet-setup .setup-card > h3:first-child{
+  margin:-20px -20px 18px;
+  padding:12px 20px;
+  border:0;
+  border-bottom:1px solid #dde5f4;
+  border-radius:10px 10px 0 0;
+  background:linear-gradient(90deg,#eaf0ff 0%,#f4f8ff 58%,#ffffff 100%);
+  font-size:15px; font-weight:700; color:var(--ink);
+  gap:10px;
+}
+.meet-setup .setup-card > h3:first-child::before{
+  content:attr(data-step);
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:28px; height:24px; padding:0 7px;
+  background:var(--brand); color:#fff; border-radius:7px;
+  font-size:12px; font-weight:700; letter-spacing:.5px;
+  box-shadow:0 2px 5px rgba(59,110,245,.28);
+  flex:0 0 auto;
+}
+/* §6.122：01-08 折叠手风琴——标题条可点，一次只展开一项。 */
+.meet-setup .setup-card > h3:first-child{
+  display:flex; align-items:center;
+  cursor:pointer; user-select:none;
+}
+.meet-setup .setup-card > h3:first-child::after{
+  content:'▾'; margin-left:auto;
+  font-size:14px; color:var(--muted,#7a8699);
+}
+.meet-setup .setup-card > h3:first-child:hover{
+  background:linear-gradient(90deg,#dfe8ff 0%,#eef4ff 58%,#f7faff 100%);
+}
+.meet-setup .setup-card > h3:first-child:focus-visible{
+  outline:2px solid var(--brand); outline-offset:-2px;
+}
+.meet-setup .setup-card.is-collapsed{
+  padding-bottom:0; margin-bottom:10px;
+  box-shadow:0 1px 3px rgba(16,24,40,.05);
+}
+.meet-setup .setup-card.is-collapsed > h3:first-child{
+  margin-bottom:0; border-bottom:0; border-radius:10px;
+}
+.meet-setup .setup-card.is-collapsed > h3:first-child::after{ content:'▸'; }
+.meet-setup .setup-card.is-collapsed > *:not(h3){ display:none; }
+/* §6.123：赛程编排 ①②④⑤⑥⑦ 折叠手风琴——与初始设置页同款，作用域独立。 */
+.schedule-page .sched-card > h3:first-child{
+  display:flex; align-items:center; flex-wrap:wrap;
+  cursor:pointer; user-select:none;
+}
+.schedule-page .sched-card > h3:first-child::after{
+  content:'▾'; margin-left:auto;
+  font-size:14px; color:var(--muted,#7a8699);
+}
+.schedule-page .sched-card > h3:first-child:hover{ background:#f5f8ff; }
+.schedule-page .sched-card > h3:first-child:focus-visible{
+  outline:2px solid var(--brand); outline-offset:-2px;
+}
+.schedule-page .sched-card.is-collapsed{
+  padding-bottom:0; margin-bottom:10px;
+  box-shadow:0 1px 3px rgba(16,24,40,.05);
+}
+.schedule-page .sched-card.is-collapsed > h3:first-child::after{ content:'▸'; }
+.schedule-page .sched-card.is-collapsed > *:not(h3){ display:none; }
+/* §6.125：赛程编排页标题统一为初始设置页同款风格——蓝色数字徽章 + 通栏渐变标题条 + 卡片左侧色脊。
+ * 下列规则覆盖 §6.123 的赛程页旧白底标题；折叠箭头 ▾/▸ 与可点击/键盘操作沿用上方规则。 */
+.schedule-page .sched-card{
+  border:1px solid #d8e1f0; border-left:4px solid var(--brand); border-radius:14px;
+  padding:20px; margin-bottom:26px;
+  box-shadow:0 2px 4px rgba(16,24,40,.05), 0 10px 26px rgba(16,24,40,.06);
+}
+.schedule-page .sched-card:hover{
+  border-color:#c6d3eb; border-left-color:var(--brand-d);
+  box-shadow:0 4px 8px rgba(16,24,40,.06), 0 14px 32px rgba(16,24,40,.09);
+}
+.schedule-page .sched-card > h3:first-child{
+  margin:-20px -20px 18px; padding:12px 20px;
+  border:0; border-bottom:1px solid #dde5f4; border-radius:10px 10px 0 0;
+  background:linear-gradient(90deg,#eaf0ff 0%,#f4f8ff 58%,#ffffff 100%);
+  font-size:15px; gap:10px; flex-wrap:wrap;
+}
+.schedule-page .sched-card > h3:first-child::before{
+  content:attr(data-step);
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:28px; height:24px; padding:0 7px;
+  background:var(--brand); color:#fff; border-radius:7px;
+  font-size:12px; font-weight:700; letter-spacing:.5px;
+  box-shadow:0 2px 5px rgba(59,110,245,.28);
+  flex:0 0 auto;
+}
+.schedule-page .sched-card > h3:first-child:hover{
+  background:linear-gradient(90deg,#dfe8ff 0%,#eef4ff 58%,#f7faff 100%);
+}
+.schedule-page .sched-card.is-collapsed > h3:first-child{
+  margin-bottom:0; border-bottom:0; border-radius:10px;
+}
+.meet-setup .setup-sub{
+  background:#fafbff;
+  border:1px solid #dfe6f3;
+  border-left:3px solid #b9cdf8;
+  border-radius:10px;
+  padding:12px;
+}
+.meet-setup .setup-sub-h{
+  font-size:12px; font-weight:700; color:var(--brand-ink);
+  padding-bottom:7px; margin-bottom:2px;
+  border-bottom:1px dashed #dbe4f5;
+}
+/* 组别设置：每个大组一张卡，卡头给出序号徽标，和项目设置的 .ev-no 形成「大组 / 项目」两级编号 */
+.meet-setup .grp-head{
+  display:flex; align-items:center; gap:9px;
+  font-size:12px; color:var(--brand-ink);
+  padding-bottom:8px; margin-bottom:11px;
+  border-bottom:1px dashed #dbe4f5;
+}
+.meet-setup .grp-no{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:27px; height:23px; padding:0 7px;
+  background:var(--brand); color:#fff; border-radius:7px;
+  font-size:12px; font-weight:700; letter-spacing:.5px;
+  box-shadow:0 2px 5px rgba(59,110,245,.22);
+  flex:0 0 auto;
+}
+.meet-setup .grp-head b{font-size:13px; color:var(--ink)}
+/* §6.53 「保存设置 / 原始数据清除」移至顶栏，与「实时积分」等快捷入口同排常驻。
+   顶栏按钮统一压缩尺寸，避免 5 个按钮 + 标题在中等宽度下互相挤压。 */
+.topbar-right{align-items:center}
+.topbar-right button{padding:7px 12px; font-size:12.5px; white-space:nowrap}
+.topbar-sep{width:1px; height:22px; background:var(--line); margin:0 3px; flex:0 0 auto}
+#btnSaveMeet.has-changes{box-shadow:0 0 0 3px rgba(59,110,245,.22)}
+#btnSaveMeet.has-changes::after{content:'●'; margin-left:6px; font-size:9px; vertical-align:middle; color:#ffd66b}
+.tb-mini{display:none}
+@media (max-width:1180px){ .tb-full{display:none} .tb-mini{display:inline} }
+
+/* ===================== 栅格 / 行 ===================== */
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.row.tight{gap:8px}
+/* 名单管理：代表队卡片头部「简称 / 领队 / 教练」可编辑字段，紧凑横排、窄屏自动换行 */
+.row.team-meta{gap:10px; align-items:flex-end; justify-content:flex-end}
+.row.team-meta label.fld{flex:0 0 auto; min-width:0; gap:4px}
+@media (max-width:720px){ .row.team-meta{justify-content:flex-start} }
+
+/* ===================== 表单 ===================== */
+label.fld{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted); flex:1; min-width:150px}
+input,select,textarea{
+  font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:var(--r-sm);
+  background:#fff; color:var(--ink); width:100%; transition:border-color .15s, box-shadow .15s;
+}
+textarea{resize:vertical; min-height:64px; line-height:1.5}
+input:hover,select:hover,textarea:hover{border-color:#d3dae6}
+input:focus,select:focus,textarea:focus{
+  outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft);
+}
+select{cursor:pointer; appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%237a8699' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat; background-position:right 11px center; padding-right:30px}
+.status-sel{width:auto; min-width:92px; padding:6px 26px 6px 8px; font-size:12px}
+
+/* ===================== 按钮 ===================== */
+button{
+  font:inherit; cursor:pointer; border-radius:var(--r-sm); border:1px solid transparent; padding:9px 16px;
+  background:var(--brand); color:#fff; font-weight:600; transition:background .15s, transform .05s, box-shadow .15s, border-color .15s;
+}
+button:hover{background:var(--brand-d); box-shadow:0 4px 12px rgba(59,110,245,.28)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--brand)}
+button.primary:hover{background:var(--brand-d)}
+button.ghost{background:var(--brand-soft); color:var(--brand-ink); border:1px solid #d6e1ff}
+button.ghost:hover{background:#dde8ff; box-shadow:none}
+button.soft{background:#f1f3f8; color:var(--ink-2); border:1px solid var(--line)}
+button.soft:hover{background:#e8ebf2; box-shadow:none}
+button.danger{background:#fff; color:var(--bad-ink); border:1px solid #f3c6c2}
+button.danger:hover{background:var(--bad-soft); box-shadow:none}
+button:disabled{opacity:.5; cursor:not-allowed; box-shadow:none; transform:none}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+/* ===================== 表格 ===================== */
+table{width:100%; border-collapse:separate; border-spacing:0; font-size:13px; background:var(--panel)}
+th,td{padding:9px 11px; border-bottom:1px solid var(--line-2); text-align:left; vertical-align:middle}
+th{background:var(--panel-2); color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.2px; position:sticky; top:0; z-index:1}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#f7f9fd}
+tbody tr:last-child td{border-bottom:0}
+.table-wrap{overflow:auto; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-sm)}
+.table-wrap table{box-shadow:none; border-radius:0; border:0}
+.sched-table td input.sched-num{width:62px; padding:6px 8px; font-size:13px}
+.sched-table td .xsmall{font-size:11px; margin-top:3px; line-height:1.3; white-space:nowrap}
+.sched-table select{padding:6px 8px; font-size:13px}
+.sched-table td.center{text-align:center}
+.sched-table td.center b{font-size:15px; color:var(--accent)}
+.sched-table tr.unit-sep td{background:#eef3fb; border-top:2px solid var(--primary); padding:7px 12px; font-weight:600}
+.sched-table tr.unit-sep .unit-badge{display:inline-block; background:var(--primary); color:#fff; border-radius:6px; padding:2px 9px; font-size:12px; margin-right:6px}
+.sched-table tr.unit-sep .unit-badge.warn{background:var(--warn)}
+/* 日程排序 分段按钮 */
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; vertical-align:middle}
+/* §6.97：两态字色统一为纯黑 #000——用户反馈未选中灰字/选中白字都看不清；选中态另加浅蓝底(brand-soft)保持可辨 */
+.seg-btn{appearance:none; border:0; background:#fff; color:#000; font-weight:400; padding:6px 12px; font-size:13px; cursor:pointer; border-left:1px solid var(--line)}
+.seg-btn:first-child{border-left:0}
+.seg-btn:hover{background:#f4f7fb}
+.seg-btn.on{background:var(--brand-soft); color:#000; font-weight:600}
+
+/* 奖牌榜 */
+table.medal th,table.medal td{padding:8px 11px; text-align:center}
+table.medal th:first-child,table.medal td:first-child,table.medal th:nth-child(2),table.medal td:nth-child(2){text-align:left}
+.medal .gold{color:var(--gold); font-weight:800}
+.medal .silver{color:var(--silver); font-weight:800}
+.medal .bronze{color:var(--bronze); font-weight:800}
+
+/* 兼项冲突矩阵 */
+.matrix-wrap{overflow:auto; max-height:440px; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-sm)}
+table.matrix{font-size:12px; min-width:540px; border-radius:0}
+table.matrix th,table.matrix td{border:1px solid var(--line-2); text-align:center; padding:6px 8px}
+table.matrix th{position:sticky; top:0; background:var(--panel-2); white-space:nowrap}
+table.matrix td:first-child,table.matrix td:nth-child(2){text-align:left; position:sticky; left:0; background:#fff; white-space:nowrap; z-index:1}
+table.matrix td:nth-child(2){left:90px}
+.cell-conflict{background:var(--bad-soft); color:var(--bad-ink); font-weight:600}
+.cell-ok{background:var(--ok-soft); color:var(--ok-ink)}
+.cell-empty{background:#fafbfd}
+
+/* ===================== 标签 / 徽章 ===================== */
+.tag{display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:var(--r-pill); font-size:11px; font-weight:600; background:var(--brand-soft); color:var(--brand-ink)}
+.tag.ok{background:var(--ok-soft); color:var(--ok-ink)}
+.tag.warn{background:var(--warn-soft); color:var(--warn-ink)}
+/* 日程安排：径赛决赛的赛次标签标黄，其余赛次保持默认蓝色（§6.68） */
+.tag.final-track{background:#ffe45c; color:#6b4f00}
+/* 「类型」列：田赛标绿、径赛保持默认文字色（§6.69）；两处表格统一 */
+.type-field{color:var(--ok-ink); font-weight:600}
+/* 田赛整行「所有字」标绿（§6.71）：用户澄清要的是文字不是底色，
+   故撤销 §6.70 的整行浅绿底与 hover 绿，改为整行文字统一深绿。
+   底色保持原样（白底行 + 胶囊标签原有底色），只改文字色。 */
+tbody tr.row-field > td,
+tbody tr.row-field > td * { color: var(--ok-ink); }
+/* 覆盖自带显式文字色的组件：胶囊标签(.tag.*)、加粗组数、晋级标签 */
+tbody tr.row-field > td .tag,
+tbody tr.row-field > td .rq-label,
+.sched-table tbody tr.row-field > td.center b { color: var(--ok-ink); }
+/* 输入框占位符「—」也一并变绿 */
+tbody tr.row-field > td input::placeholder { color: var(--ok-ink); opacity: 1; }
+/* 径赛整行「所有字」标蓝（§6.72）：色值取自用户截图里蓝色胶囊的文字色 #2A48AE。
+   与 §6.71 的田赛绿字对称；只改文字色，行底色与胶囊底色均保持原样。 */
+tbody tr.row-track > td,
+tbody tr.row-track > td * { color: var(--track-ink); }
+/* 覆盖自带显式文字色的组件：胶囊标签(.tag.*)、加粗组数、晋级标签 */
+tbody tr.row-track > td .tag,
+tbody tr.row-track > td .rq-label,
+.sched-table tbody tr.row-track > td.center b { color: var(--track-ink); }
+/* 输入框占位符「—」也一并变蓝 */
+tbody tr.row-track > td input::placeholder { color: var(--track-ink); opacity: 1; }
+/* 例外：径赛决赛的赛次标签保持 §6.68 的黄色胶囊（黄底 + 深棕字），
+   不被整行蓝字覆盖；特异性高于上面的 .tag 规则。 */
+tbody tr.row-track > td .tag.final-track { color: #6b4f00; }
+/* 团体项目整行「所有字」标橙（§6.73）：与田赛绿字、径赛蓝字对称，作为第三类配色。
+   「同样道理」= 只改文字色，行底色与胶囊底色保持原样；团体判定见 ui.js typeRowCls。 */
+tbody tr.row-team > td,
+tbody tr.row-team > td * { color: var(--team-ink); }
+/* 覆盖自带显式文字色的组件：胶囊标签(.tag.*)、加粗组数、晋级标签 */
+tbody tr.row-team > td .tag,
+tbody tr.row-team > td .rq-label,
+.sched-table tbody tr.row-team > td.center b { color: var(--team-ink); }
+/* 输入框占位符「—」也一并变橙 */
+tbody tr.row-team > td input::placeholder { color: var(--team-ink); opacity: 1; }
+/* 例外：团体项目决赛的赛次标签保持 §6.68 的黄色胶囊（黄底 + 深棕字），
+   不被整行橙字覆盖；与 row-track 的黄标例外口径一致。 */
+tbody tr.row-team > td .tag.final-track { color: #6b4f00; }
+.tag.bad{background:var(--bad-soft); color:var(--bad-ink)}
+.tag.gray{background:#eef1f6; color:var(--muted)}
+.pill{display:inline-flex; align-items:center; gap:6px; background:#f1f3f8; border-radius:var(--r-pill); padding:4px 11px; font-size:12px; color:var(--ink-2); border:1px solid var(--line-2)}
+.relay-runners{display:flex; flex-wrap:wrap; gap:5px}
+.relay-runners .pill{background:var(--brand-soft); border:1px solid #d6e1ff; border-radius:var(--r-pill); padding:3px 10px; font-size:12px; color:var(--brand-ink)}
+.ev-no{display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; padding:0 6px; margin-right:4px; background:var(--brand-soft); color:var(--brand-ink); border-radius:8px; font-weight:700; font-size:13px; border:1px solid #d6e1ff; flex:0 0 auto}
+.rplan{font-size:13px; padding:5px 8px; border-radius:8px; border:1px solid var(--line); background:#fff}
+/* ① 报名人数统计的「赛次」列：紧跟建议分组，一行内放赛次下拉 + 首轮录取人数 */
+/* §6.77：赛次列新增「独立」标记与「应用全部」按钮，允许折行，避免撑宽表格 */
+.stat-round{display:flex; align-items:center; gap:5px; flex-wrap:wrap; white-space:nowrap}
+.stat-round select.rplan{max-width:126px; padding:4px 6px; font-size:12px}
+.stat-round input[type=number]{width:50px; padding:4px 5px; font-size:12px; text-align:center}
+.stat-round .rq-label{font-size:11px; color:var(--muted)}
+.stat-round button.sm{padding:3px 7px; font-size:11px; line-height:1.4}
+.stat-round .tag.soft{font-size:11px; padding:2px 6px}
+
+/* ===================== 项目设置：个人 / 团体 分段标题 ===================== */
+.ev-sep-h{display:flex; align-items:baseline; gap:8px; margin:18px 0 10px; padding:7px 12px; background:linear-gradient(180deg,#f3f7ff,#eef3ff); border-left:4px solid var(--brand); border-radius:0 8px 8px 0; font-size:14px; color:var(--brand-ink)}
+.ev-sep-h .muted{font-weight:400}
+
+/* ===================== 提示条 ===================== */
+.banner{border-radius:var(--r); padding:13px 15px; margin-bottom:16px; font-size:13px; line-height:1.5; border:1px solid transparent}
+.banner.info{background:var(--brand-soft); color:var(--brand-ink); border-color:#d6e1ff}
+.banner.warn{background:var(--warn-soft); color:var(--warn-ink); border-color:#f3dcb0}
+.banner.bad{background:var(--bad-soft); color:var(--bad-ink); border-color:#f3c6c2}
+.banner.ok{background:var(--ok-soft); color:var(--ok-ink); border-color:#bfe6cd}
+
+/* ===================== 小工具类 ===================== */
+.muted{color:var(--muted)} .muted-2{color:var(--muted-2)}
+.right{text-align:right} .center{text-align:center} .spacer{flex:1}
+.small{font-size:12px}
+.mt{margin-top:14px} .mb{margin-bottom:14px} .mt-sm{margin-top:8px} .mb-sm{margin-bottom:8px}
+.hr{height:1px; background:var(--line); margin:18px 0; border:0}
+.kv{display:flex; gap:8px; align-items:center}
+.section-h{margin:26px 0 12px; font-size:16px; color:var(--ink); font-weight:700; border-left:4px solid var(--brand); padding-left:11px}
+.row-out{opacity:.5}
+.row-out td{text-decoration:line-through}
+tr.row-out{opacity:.55; background:#f6f7f9}
+tr.row-out:hover{background:#f0f1f3}
+.penalty-tag{color:var(--bad-ink); font-weight:700}
+
+/* ===================== 空状态 ===================== */
+.empty{text-align:center; color:var(--muted); padding:48px 0}
+.empty::before{content:""; display:block; width:52px; height:52px; margin:0 auto 12px; border-radius:14px;
+  background:var(--brand-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%233b6ef5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h10'/></svg>") center/26px no-repeat}
+
+/* ===================== 模态框 ===================== */
+.modal-bg{position:fixed; inset:0; background:rgba(11,18,32,.5); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px; animation:fadeIn .18s ease}
+.modal{position:relative; background:#fff; border-radius:18px; max-width:780px; width:100%; max-height:88vh; overflow:auto; padding:24px; box-shadow:var(--sh-lg); animation:modalIn .22s cubic-bezier(.2,.7,.3,1)}
+.modal h3{margin:0 0 14px; font-size:18px; font-weight:700; padding-right:34px}
+.modal-x{position:absolute; top:14px; right:14px; width:30px; height:30px; border:none; border-radius:50%; background:var(--panel-2); color:var(--ink-2); font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s, transform .15s}
+.modal-x:hover{background:var(--line); color:var(--ink); transform:scale(1.08)}
+.modal-body{font-size:14px; color:var(--ink-2)}
+  .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:20px}
+
+  /* ===== 电子报名表导入弹窗（与电计导入的 .imp-preview 区分）===== */
+  .imp-box{margin-top:16px; min-height:48px; border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; background:var(--panel-2); font-size:13.5px; line-height:1.6}
+  .imp-mode{display:flex; flex-wrap:wrap; gap:16px; margin:14px 0 12px}
+  .imp-mode .radio{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--ink); cursor:pointer; padding:9px 14px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--panel-2); transition:border-color .15s, background .15s}
+  .imp-mode .radio:has(input:checked){border-color:var(--brand); background:var(--brand-soft); color:var(--brand-ink); font-weight:600}
+  .imp-mode .radio input{accent-color:var(--brand)}
+  .chk{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-2); margin:6px 0 14px; cursor:pointer}
+  .chk input{accent-color:var(--brand); width:16px; height:16px}
+  .filebox{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border:1.5px dashed #c3cfe6; border-radius:var(--r-sm); background:var(--panel-2); color:var(--brand-ink); font-size:14px; font-weight:600; cursor:pointer; transition:border-color .15s, background .15s}
+  .filebox:hover{border-color:var(--brand); background:var(--brand-soft)}
+  .filebox input{display:none}
+  .imp-sum{display:flex; align-items:baseline; gap:10px; margin-bottom:10px; font-size:14px; color:var(--ink)}
+  .imp-sum b{font-size:16px; color:var(--brand-ink)}
+  .imp-err{margin:8px 0 6px; padding-left:18px; color:var(--bad-ink); font-size:13px}
+  .imp-err li{margin:2px 0}
+  .imp-src{margin-top:10px}
+  .imp-src summary{cursor:pointer; color:var(--muted); font-size:13px; user-select:none}
+  .imp-src table{width:100%; border-collapse:collapse; margin-top:8px; font-size:12.5px}
+  .imp-src th,.imp-src td{text-align:left; padding:6px 10px; border-bottom:1px solid var(--line)}
+  .imp-src th{color:var(--muted); font-weight:600}
+  button.block{width:100%; margin-top:14px; padding:12px; font-size:15px; font-weight:700}
+
+  /* ===== 名单管理页内联导入卡片 ===== */
+  .import-card{border:1.5px solid var(--brand-soft); background:linear-gradient(180deg, var(--brand-soft), var(--panel-2))}
+  .import-head{display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; margin-bottom:14px}
+  .import-head h3{font-size:17px; color:var(--brand-ink)}
+  .import-drop{border:1.5px dashed #b9c6e6; border-radius:var(--r-sm); background:var(--panel); padding:22px; text-align:center; transition:border-color .15s, background .15s}
+  .import-drop.drag{border-color:var(--brand); background:var(--brand-soft)}
+  .import-drop .filebox{display:inline-flex}
+  .import-drop .muted{color:var(--muted)}
+
+  .imp-preview{font-size:13px; margin:0}
+.imp-preview th{position:static; background:var(--panel-2)}
+.imp-preview td,.imp-preview th{padding:6px 10px; white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--panel-2); border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--brand-ink)}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+@keyframes modalIn{from{opacity:0; transform:translateY(12px) scale(.98)} to{opacity:1; transform:none}}
+
+/* ===================== 打印 ===================== */
+.print-only{display:none}
+@media print{
+  #sidebar,#topbar,.no-print{display:none!important}
+  #app{display:block}#main{display:block}
+  .card{break-inside:avoid; border:1px solid #ccc; box-shadow:none; border-radius:0}
+  .meet-setup .setup-card{border-left:1px solid #ccc; border-radius:0; box-shadow:none}
+  .meet-setup .setup-card > h3:first-child{background:#fff; border-radius:0}
+  .meet-setup .setup-sub{background:#fff}
+  .meet-setup .grp-no{background:#fff; color:#000; border:1px solid #999; box-shadow:none}
+  .print-only{display:block}
+  body{background:#fff}
+}
+
+/* ===================== 录分 / 分组专用 ===================== */
+.lanebox{display:flex; flex-wrap:wrap; gap:9px}
+.lane{width:66px; border:1px solid var(--line); border-radius:var(--r-sm); padding:7px; text-align:center; background:#fff; box-shadow:var(--sh-sm)}
+.lane input{text-align:center; padding:5px}
+.score-input{width:110px; text-align:center; font-size:15px; padding:10px 8px; font-variant-numeric:tabular-nums}
+.heat-search{width:200px}
+.heat-grid{max-height:220px; overflow:auto; padding:4px 2px}
+.heat-chip{margin:0}
+.heat-chip.scored{background:var(--ok-soft); color:var(--ok-ink); border-color:#bfe6cd}
+.score-tbl{width:100%; border-collapse:collapse; font-size:14px}
+.score-tbl th,.score-tbl td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle}
+.score-tbl thead th{background:var(--panel-2); color:var(--muted); font-weight:600; font-size:12.5px; position:sticky; top:0; z-index:1}
+.score-tbl tbody tr:hover{background:var(--panel-2)}
+.score-tbl tbody tr:focus-within{background:#eef3ff}
+.score-tbl .rank-col,.score-tbl .rankcell{text-align:center; width:84px; color:var(--brand-ink); font-weight:700}
+.save-state{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600}
+.save-state.saved{background:var(--ok-soft); color:var(--ok-ink)}
+.save-state.unsaved{background:#fff4e0; color:#b66a00}
+.hidden-file{display:none}
+
+/* 子标签 */
+.subtabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; flex-wrap:wrap}
+.subtabs button{background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); padding:9px 14px; border-radius:0; font-weight:600; box-shadow:none}
+.subtabs button:hover{color:var(--brand); background:none}
+.subtabs button.active{color:var(--brand); border-bottom-color:var(--brand)}
+
+/* 浮动提示 */
+.flash{position:fixed; bottom:26px; left:50%; transform:translateX(-50%); background:var(--side); color:#fff; padding:11px 20px; border-radius:var(--r-pill); z-index:99; font-size:13px; box-shadow:var(--sh-lg); animation:flashIn .2s ease}
+@keyframes flashIn{from{opacity:0; transform:translate(-50%,8px)} to{opacity:1; transform:translate(-50%,0)}}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:900px){
+  #sidebar{width:64px; flex-basis:64px}
+  .brand-text, .sidebar-foot, #nav button span:not(.nav-num){display:none}
+  #nav button{justify-content:center; padding:11px 0}
+  #nav button.active::before{top:8px; bottom:8px}
+  .g3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  #page{padding:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  /* 顶栏 5 个按钮在窄屏改为两行，不再固定 60px 高度导致溢出 */
+  #topbar{height:auto; min-height:60px; padding:8px 14px; flex-wrap:wrap; gap:8px}
+  .topbar-left{flex:1 1 100%}
+  .topbar-right{flex-wrap:wrap; gap:6px}
+  .topbar-right button{padding:6px 9px; font-size:12px}
+  .topbar-sep{display:none}
+}
+
+/* ===================== 现场录分（新版 左右分栏） ===================== */
+.live-wrap{display:flex; gap:0; align-items:flex-start}
+.live-wrap.dragging, .live-wrap.dragging *{user-select:none !important; cursor:col-resize !important}
+.live-side{
+  width:280px; flex:0 0 280px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--sh); padding:14px; max-height:calc(100vh - 140px); overflow:auto; position:sticky; top:90px;
+}
+/* §6.95：左右区域可拖拽分隔条 */
+.live-splitter{flex:0 0 12px; align-self:stretch; cursor:col-resize; position:relative; z-index:2}
+.live-splitter::before{content:""; position:absolute; left:5px; top:60px; bottom:60px; width:2px; border-radius:2px; background:var(--line); transition:background .15s}
+.live-splitter:hover::before, .live-wrap.dragging .live-splitter::before{background:var(--brand); width:3px; left:4px}
+.live-main{padding-left:16px}
+.live-side-top{display:flex; gap:8px; margin-bottom:10px}
+.live-side-top select{flex:1}
+.live-search{width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--panel-2); color:var(--ink); font-size:13px; margin-bottom:8px}
+.live-search:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft)}
+.live-group-h{font-size:15px; font-weight:800; color:var(--brand-ink); letter-spacing:.3px; margin:14px 0 8px; padding:7px 10px; background:var(--brand-soft); border-radius:8px; border-left:4px solid var(--brand)}
+/* §6.79：单元内「径赛 / 田赛」分段小标题 —— 比单元标题弱一级（小字 + 圆点 + 细线），
+   颜色沿用日程表的径赛蓝 / 田赛绿，让两处分类口径一致；不占卡片宽度、不改卡片样式。 */
+.live-type-h{display:flex; align-items:center; gap:7px; margin:10px 2px 7px; font-size:12px; font-weight:700; letter-spacing:.6px; color:var(--muted)}
+.live-type-h .live-type-dot{width:7px; height:7px; border-radius:50%; flex:0 0 7px; background:currentColor}
+.live-type-h::after{content:""; flex:1; height:1px; background:var(--line)}
+.live-type-h.live-type-track{color:var(--track-ink)}
+.live-type-h.live-type-field{color:var(--ok-ink)}
+.live-ev-list{display:flex; flex-direction:column; gap:6px}
+.live-ev{
+  display:flex; flex-direction:column; gap:2px; text-align:left; background:var(--panel-2); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:8px 10px; cursor:pointer; transition:all .15s;
+}
+.live-ev:hover{border-color:var(--brand); background:var(--brand-soft)}
+.live-ev.active{border-color:var(--brand); background:var(--brand-soft); box-shadow:0 0 0 2px var(--brand-soft)}
+.live-ev-name{font-size:13px; font-weight:600; color:var(--ink)}
+.live-ev-meta{font-size:11px; color:var(--muted)}
+.live-main{flex:1; min-width:0}
+.live-hd{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px}
+.live-hd-info{font-size:15px}
+.live-hd-ctrl{display:flex; align-items:center; gap:8px}
+.live-hd-ctrl select{padding:6px 8px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--panel-2)}
+.live-tbl-wrap{overflow-x:auto}
+.live-tbl th:first-child, .live-tbl td:first-child{position:sticky; left:0; background:var(--panel); z-index:1; min-width:66px; text-align:left; font-weight:600; color:var(--ink-2)}
+.live-tbl th, .live-tbl td{text-align:center; min-width:96px; padding:7px 6px; vertical-align:middle}
+.live-tbl .score-input{width:88px; text-align:center}
+.live-tbl .status-sel{width:94px}
+/* 决赛「加分」行：用品牌色强调，与名次区分 */
+.live-tbl .pts-row th{background:var(--brand-soft); color:var(--brand-ink); font-weight:800}
+.live-tbl .pts-row td{background:var(--brand-soft)}
+.live-tbl .ptscell{font-weight:800; color:var(--brand-ink); font-size:15px}
+.live-tbl .pts-input{width:64px; text-align:center; font-weight:800; color:var(--brand-ink); font-size:15px; border:1px solid var(--brand); border-radius:6px; padding:4px 4px}
+.live-tbl .pts-input:focus{outline:none; box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+.live-tbl .reccell{min-width:84px; vertical-align:middle}
+/* 田赛竖排表：运动员为行，字段为列，紧凑可读 */
+.live-tbl-v{table-layout:auto; width:100%; min-width:520px}
+.live-tbl-v th,.live-tbl-v td{padding:8px 12px; min-width:auto; text-align:center}
+.live-tbl-v th.seq-h,.live-tbl-v td.seq{width:46px; min-width:46px; padding-left:14px; color:var(--muted)}
+.live-tbl-v td.seq{font-weight:700}
+.live-tbl-v td:nth-child(2),.live-tbl-v td:nth-child(3),.live-tbl-v td:nth-child(4){text-align:left}
+.live-tbl-v .reccell{text-align:center}
+.live-tbl-v .score-input{width:104px}
+.sm{padding:6px 12px; font-size:12px}
+
+/* ===== §6.84 图片识别成绩工作台 ===== */
+.ocr-wrap{display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start}
+.ocr-left{flex:1 1 320px; min-width:280px}
+.ocr-right{flex:1 1 340px; min-width:300px}
+.ocr-drop{border:2px dashed var(--line); border-radius:10px; padding:10px; cursor:pointer; background:var(--panel-2)}
+.ocr-drop:hover{border-color:var(--brand, #2563eb)}
+.ocr-imgbox{min-height:170px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden}
+.ocr-imgbox img{max-width:100%; max-height:320px; border-radius:8px; display:block}
+.ocr-prompt{width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.5; color:var(--muted); background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:8px; box-sizing:border-box; resize:vertical}
+.ocr-right textarea{width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--panel-2); color:var(--ink); box-sizing:border-box}
+.ocr-preview td,.ocr-preview th{white-space:nowrap}
+tr.ocr-warn{background:#fff7e6}
+tr.ocr-warn td:last-child{color:#b45309; font-weight:600; text-align:left}
+@media (max-width:820px){ .ocr-wrap{flex-direction:column} .ocr-left,.ocr-right{min-width:0; width:100%} }

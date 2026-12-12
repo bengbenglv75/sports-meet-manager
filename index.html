@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>兖州一中运动会 · 云端管理平台</title>
+<link rel="stylesheet" href="style.css?v=c1.3">
+<style>
+/* ===== 云端登录/工作台补充样式（沿用本地设计语言） ===== */
+:root{ --brand-primary:#2563eb; --brand-deep:#1e40af; --ok:#16a34a; --warn:#f59e0b; --danger:#dc2626; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:#0f172a; background:#f1f5f9; }
+.hide{ display:none !important; }
+.muted{ color:#64748b; } .small{ font-size:12px; }
+/* 登录遮罩 */
+#loginMask{ position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#2563eb 100%); }
+.login-card{ width:100%; max-width:430px; background:#fff; border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.32); padding:34px 32px 28px; }
+.login-brand{ text-align:center; margin-bottom:22px; }
+.login-brand .lg-logo{ width:56px; height:56px; margin:0 auto 12px; border-radius:16px; background:linear-gradient(135deg,#2563eb,#1e40af); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; box-shadow:0 8px 20px rgba(37,99,235,.35); }
+.login-brand h1{ font-size:21px; margin:0 0 6px; }
+.login-brand p{ margin:0; font-size:13px; color:#64748b; }
+.role-tabs{ display:flex; gap:6px; background:#f1f5f9; padding:5px; border-radius:11px; margin-bottom:20px; }
+.role-tabs button{ flex:1; border:0; background:transparent; padding:9px 4px; border-radius:8px; font-size:13px; font-weight:600; color:#64748b; cursor:pointer; }
+.role-tabs button.on{ background:#fff; color:#1d4ed8; box-shadow:0 2px 8px rgba(15,23,42,.10); }
+.field{ margin-bottom:14px; }
+.field label{ display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+.field input{ width:100%; padding:12px 13px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; outline:none; }
+.field input:focus{ border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+.code-row{ display:flex; gap:8px; }
+.code-row input{ flex:1; }
+.code-row button{ white-space:nowrap; padding:0 14px; border:1px solid #2563eb; background:#eff6ff; color:#1d4ed8; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; }
+.code-row button:disabled{ opacity:.55; cursor:default; }
+.btn-main{ width:100%; padding:13px; border:0; border-radius:11px; background:linear-gradient(135deg,#2563eb,#1e40af); color:#fff; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 6px 16px rgba(37,99,235,.28); }
+.btn-main:disabled{ opacity:.6; cursor:default; }
+.btn-ghost{ width:100%; padding:10px; margin-top:10px; border:1px solid #cbd5e1; background:#fff; border-radius:10px; color:#475569; font-size:14px; cursor:pointer; }
+.login-err{ min-height:18px; margin:8px 0 0; color:#dc2626; font-size:13px; }
+.login-tip{ margin:14px 0 0; padding:11px 13px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:12px; line-height:1.7; color:#64748b; }
+.pub-link{ display:block; text-align:center; margin-top:14px; font-size:13px; color:#1d4ed8; text-decoration:none; font-weight:600; cursor:pointer; }
+/* 工作台 */
+#app{ display:block; min-height:100vh; }
+.topbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 22px; background:#fff; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:50; }
+.topbar .tb-left{ display:flex; align-items:center; gap:12px; }
+.topbar .tb-logo{ width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,#2563eb,#1e40af); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; }
+.topbar h2{ font-size:17px; margin:0; }
+.topbar .tb-role{ font-size:12px; padding:4px 10px; border-radius:999px; background:#eff6ff; color:#1d4ed8; font-weight:600; }
+.topbar .tb-right{ display:flex; align-items:center; gap:8px; }
+.wrap{ max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+.welcome{ margin-bottom:22px; }
+.welcome h1{ font-size:24px; margin:0 0 6px; }
+.welcome p{ margin:0; color:#64748b; font-size:14px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.card{ background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+.card h3{ margin:0 0 6px; font-size:16px; }
+.card .desc{ margin:0 0 14px; font-size:13px; color:#64748b; line-height:1.6; }
+.row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.btn{ border:0; border-radius:9px; padding:9px 15px; font-size:14px; font-weight:600; cursor:pointer; }
+.btn.primary{ background:#2563eb; color:#fff; }
+.btn.soft{ background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe; }
+.btn.ok{ background:#16a34a; color:#fff; }
+.btn.danger{ background:#fef2f2; color:#dc2626; border:1px solid #fee2e2; }
+.btn.mini{ padding:5px 10px; font-size:12px; }
+.btn:disabled{ opacity:.55; cursor:default; }
+table{ width:100%; border-collapse:collapse; font-size:13px; }
+th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid #eef2f7; }
+th{ color:#64748b; font-weight:600; background:#f8fafc; }
+.tag{ display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:600; }
+.tag.green{ background:#dcfce7; color:#166534; } .tag.blue{ background:#dbeafe; color:#1e40af; } .tag.gray{ background:#f1f5f9; color:#475569; }
+.invite-code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; font-weight:700; color:#1e40af; background:#eff6ff; border:1px solid #dbeafe; border-radius:8px; padding:4px 9px; letter-spacing:.5px; }
+.dept-invite{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:2px 0; } .dept-invite .invite-code{ font-size:12px; padding:3px 6px; letter-spacing:0; }
+.modal-mask{ position:fixed; inset:0; z-index:9000; background:rgba(15,23,42,.5); display:flex; align-items:center; justify-content:center; padding:20px; }
+.modal{ width:100%; max-width:520px; background:#fff; border-radius:15px; padding:24px; max-height:88vh; overflow:auto; }
+.modal h3{ margin:0 0 16px; font-size:18px; }
+.modal-foot{ display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
+.toast{ position:fixed; left:50%; bottom:36px; transform:translateX(-50%); z-index:9500; background:#0f172a; color:#fff; padding:11px 20px; border-radius:10px; font-size:14px; box-shadow:0 10px 30px rgba(0,0,0,.25); opacity:0; transition:opacity .2s; pointer-events:none; }
+.toast.show{ opacity:1; }
+.empty{ padding:26px; text-align:center; color:#94a3b8; font-size:13px; }
+.section-title{ font-size:15px; font-weight:700; margin:26px 0 12px; display:flex; align-items:center; gap:8px; }
+.section-title:before{ content:''; display:inline-block; width:4px; height:16px; border-radius:2px; background:#2563eb; }
+pre.code{ background:#0f172a; color:#e2e8f0; padding:12px; border-radius:9px; font-size:12px; overflow:auto; }
+</style>
+</head>
+<body>
+<!-- ===== 登录遮罩 ===== -->
+<div id="loginMask">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="lg-logo">运</div>
+      <h1>兖州一中运动会 · 云端管理平台</h1>
+      <p>管理员建届 · 裁判录分 · 成绩公告</p>
+    </div>
+    <div class="role-tabs" id="roleTabs">
+      <button data-role="admin" class="on">管理员</button>
+      <button data-role="judge">裁判员</button>
+      <button data-role="public">看公告</button>
+    </div>
+    <div id="adminFields">
+      <div class="field">
+        <label>手机号</label>
+        <input id="lgPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号">
+      </div>
+      <div class="field">
+        <label>验证码</label>
+        <div class="code-row"><input id="lgCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button id="lgSend">获取验证码</button></div>
+      </div>
+      <div class="field">
+        <label>管理员激活码 <span style="font-weight:400;color:#94a3b8;font-size:11px">（首次注册管理员必填）</span></label>
+        <input id="lgAdminCode" type="text" placeholder="请输入管理员激活码">
+      </div>
+      <button id="lgSubmit" class="btn-main">登录 / 注册</button>
+    </div>
+    <div id="judgeFields" class="hide">
+      <div class="field">
+        <label>手机号</label>
+        <input id="jdPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号">
+      </div>
+      <div class="field">
+        <label>验证码</label>
+        <div class="code-row"><input id="jdCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button id="jdSend">获取验证码</button></div>
+      </div>
+      <div class="field">
+        <label>裁判邀请码 <span style="font-weight:400;color:#94a3b8;font-size:11px">（由管理员发放）</span></label>
+        <input id="jdInvite" type="text" placeholder="请输入邀请码">
+      </div>
+      <button id="jdSubmit" class="btn-main">注册为裁判</button>
+    </div>
+    <div id="publicFields" class="hide">
+      <div class="login-tip" style="margin-top:0">公众查看成绩公告无需登录。打开公告链接即可看到实时成绩、积分榜与纪录榜。</div>
+      <button id="pubOpen" class="btn-main">打开成绩公告</button>
+    </div>
+    <p class="login-err" id="lgErr"></p>
+    <p class="login-tip" id="loginTip">管理员首次登录请填写激活码；注册成功后即可新建运动会届次、设置部门并发放裁判邀请码。</p>
+  </div>
+</div>
+
+<!-- ===== 工作台 ===== -->
+<div id="app" class="hide">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-logo">运</div>
+      <h2 id="topTitle">云端管理平台</h2>
+      <span class="tb-role" id="topRole">—</span>
+    </div>
+    <div class="tb-right">
+      <button class="btn soft mini" id="btnPublic">成绩公告</button>
+      <button class="btn danger mini" id="btnLogout">退出登录</button>
+    </div>
+  </div>
+  <div class="wrap" id="mainWrap"></div>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="cloud-config.js"></script>  <!-- 云服务配置（本机私有，见 cloud-config.example.js） -->
+<script src="cloud.js?v=c1.3"></script>
+</body>
+</html>

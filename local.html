@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运动会管理系统</title>
+<link rel="stylesheet" href="style.css?v=7.23">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">运</div>
+      <div class="brand-text">运动会<br><b>管理系统</b></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot">
+      <span id="storageInfo">本地存储</span>
+    </div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <div class="topbar-left">
+        <span id="meetTitle">尚未设置运动会</span>
+        <span id="meetMeta" class="muted"></span>
+      </div>
+      <div class="topbar-right">
+        <span id="cloudSyncBadge" class="cs-badge syncing" title="编排数据云端同步状态">连接中…</span>
+        <button id="btnSaveMeet" class="primary topbar-btn" data-action="saveMeet" title="保存「初始设置」中的修改">保存设置</button>
+        <button id="btnResetData" class="danger topbar-btn" data-action="resetData" title="清除本届全部数据（不可恢复），建议先备份"><span class="tb-full">原始数据清除</span><span class="tb-mini">清除数据</span></button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <button id="btnStandings" class="ghost">实时积分</button>
+        <button id="btnExportMenu" class="ghost">数据备份</button>
+        <button id="btnRestore" class="ghost">恢复备份</button>
+      </div>
+    </header>
+    <section id="page"></section>
+  </main>
+</div>
+<div id="modal-root"></div>
+<script src="libs/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="cloud-config.js"></script>  <!-- 云服务配置（本机私有，见 cloud-config.example.js） -->
+<script src="store.js?v=7.23"></script>
+<script src="domain.js?v=7.23"></script>
+<!-- ui.js 由 cloudsync.js 在拉取云端数据后按需加载，保证首屏即云端最新数据 -->
+<script src="cloudsync.js?v=cs1.5"></script>
+</body>
+</html>
